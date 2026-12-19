@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.notrupin.Peyk</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <name>Peyk</name>
+  <summary>Unofficial native GTK4 and Libadwaita messenger client</summary>
+  <description>
+    <p>
+      Peyk is an unofficial, community-built desktop messenger client. It is not
+      affiliated with, endorsed by, or connected to any official messenger service.
+    </p>
+    <p>
+      It was written in Python with GTK4 and Libadwaita, and supports Persian RTL
+      layout, real-time WebSocket messaging, polls, quizzes, media playback, and
+      desktop notifications.
+    </p>
+    <p>
+      All product names, logos, and brands mentioned in this repository belong to
+      their respective owners and are used here only for interoperability.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/notrupin/peyk</url>
+  <url type="vcs-browser">https://github.com/notrupin/peyk</url>
+  <developer id="io.github.notrupin">
+    <name>notrupin</name>
+  </developer>
+  <launchable type="desktop-id">io.github.notrupin.Peyk.desktop</launchable>
+  <provides>
+    <binary>peyk</binary>
+    <dbus type="user">io.github.notrupin.Peyk</dbus>
+  </provides>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+    <category>Chat</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+</component>

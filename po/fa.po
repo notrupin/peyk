@@ -1,0 +1,33 @@
+# Persian translations for peyk package.
+# Copyright (C) 2026 peyk
+# This file is distributed under the same license as the peyk package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: peyk 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-01 00:00+0330\n"
+"PO-Revision-Date: 2026-01-01 00:00+0330\n"
+"Last-Translator: \n"
+"Language-Team: Persian\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/applications/io.github.notrupin.Peyk.desktop.in:4
+#: data/metainfo/io.github.notrupin.Peyk.metainfo.xml.in:5
+msgid "Peyk"
+msgstr "پیک"
+
+#: data/applications/io.github.notrupin.Peyk.desktop.in:5
+msgid "Unofficial GTK4 + Libadwaita messenger client"
+msgstr "کلاینت دسکتاپ غیررسمی پیام‌رسان با GTK4 و Libadwaita"
+
+#: data/applications/io.github.notrupin.Peyk.desktop.in:10
+msgid "Messenger;Chat;IM;"
+msgstr "پیام‌رسان؛گفتگو؛پیام فوری؛"
+
+#: data/metainfo/io.github.notrupin.Peyk.metainfo.xml.in:6
+msgid "Unofficial native GTK4 and Libadwaita messenger client"
+msgstr "کلاینت دسکتاپ بومی و غیررسمی پیام‌رسان با GTK4 و Libadwaita"

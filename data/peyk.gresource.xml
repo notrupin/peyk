@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/notrupin/Peyk">
+    <file>io.github.notrupin.Peyk.metainfo.xml</file>
+    <file alias="style.css">gtk/style.css</file>
+    <file alias="peyk-logo.svg" compressed="true">icons/scalable/actions/peyk-logo.svg</file>
+  </gresource>
+</gresources>

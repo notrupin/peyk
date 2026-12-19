@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Packaging / build artifacts
+build/
+builddir/
+_build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+*.whl
+meson-info/
+meson-private/
+
+# Testing / coverage / caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets / runtime data (persisted by the app)
+.env
+.env.*
+session.json
+settings.json
+drafts.json
+*.part
+*.tmp
+
+# Compiled translations (if built in-tree)
+*.mo
+*.gmo
+
+# Patch / editor backup files
+*.orig
+*.rej
+*.bak
+*.swp
+*.swo
+*~
+
+# Editors & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="peykGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f6cf2"/>
+      <stop offset="1" stop-color="#8a5cf6"/>
+    </linearGradient>
+  </defs>
+  <path d="M5.5 3.75h13A2.75 2.75 0 0 1 21.25 6.5v7.5a2.75 2.75 0 0 1-2.75 2.75h-6.3l-3.7 2.9c-.4.3-1 .1-1-.5v-2.4H5.5A2.75 2.75 0 0 1 2.75 14V6.5A2.75 2.75 0 0 1 5.5 3.75z" fill="url(#peykGrad)"/>
+  <circle cx="8.4" cy="12" r="1.1" fill="#ffffff"/>
+  <circle cx="12" cy="12" r="1.1" fill="#ffffff"/>
+  <circle cx="15.6" cy="12" r="1.1" fill="#ffffff"/>
+</svg>

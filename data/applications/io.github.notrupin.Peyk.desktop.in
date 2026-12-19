@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Peyk
+Comment=Unofficial GTK4 + Libadwaita messenger client
+Exec=peyk %U
+Icon=io.github.notrupin.Peyk
+Terminal=false
+Categories=Network;InstantMessaging;Chat;GTK;
+Keywords=Messenger;Chat;IM;
+StartupNotify=true
+StartupWMClass=io.github.notrupin.Peyk
+X-GNOME-UsesNotifications=true
+X-Purism-FormFactor=Workstation;Mobile;
