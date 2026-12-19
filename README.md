@@ -72,13 +72,6 @@
   <img src="screenshots/login.png" width="45%" alt="Login" />
   <img src="screenshots/chats.png" width="45%" alt="Chats" />
 </p>
-<p align="center">
-  <img src="screenshots/timeline.png" width="60%" alt="Timeline" />
-</p>
-
-> این تصاویر به‌زودی اضافه می‌شوند. اسکرین‌شات‌های خود را در پوشه‌ٔ
-> [`screenshots/`](screenshots/) قرار دهید و همین‌جا به آن‌ها ارجاع دهید.
-
 ## نصب
 
 دو راه برای استفاده دارید: **اجرای مستقیم بدون بیلد** (برای کاربران عادی که نمی‌خواهند
