@@ -1,4 +1,16 @@
-# Peyk — کلاینت غیررسمی پیام‌رسان شاد (GTK4 + Libadwaita)
+<p align="center">
+  <img src="data/icons/scalable/actions/peyk-logo.svg" width="128" alt="لوگوی Peyk" />
+</p>
+
+<h1 align="center">Peyk</h1>
+
+<p align="center">
+  <strong>یک کلاینت غیررسمی برای پیام‌رسان شاد</strong>
+</p>
+
+<p align="center">
+  نوشته‌شده با Python، GTK4 و Libadwaita — دوزبانه (فارسی/انگلیسی) با جهت‌دهی RTL/LTR
+</p>
 
 **پیک (Peyk) یک کلاینت دسکتاپ غیررسمی برای پیام‌رسان شاد ([my.shad.ir](https://my.shad.ir)) است** که
 با **Python**، **GTK4** و **Libadwaita** نوشته شده. این برنامه هویت بصری و نام کاملاً مستقل خود را دارد و
@@ -12,6 +24,21 @@
 > دارندگان خود هستند و تنها برای تشخیص سرویس مقصد به کار رفته‌اند.
 > اطلاعات نشست (`session.json`)، تنظیمات، پیش‌نویس‌ها و کش فایل‌ها فقط به‌صورت محلی روی دستگاه شما ذخیره
 > می‌شوند. استفاده از این نرم‌افزار با مسئولیت خودتان است.
+
+
+## فهرست مطالب
+
+- [قابلیت‌ها](#قابلیتها)
+- [تصاویر (Screenshots)](#تصاویر-screenshots)
+- [پیش‌نیازها](#پیشنیازها)
+- [نصب](#نصب)
+- [اجرای مستقیم بدون بیلد](#اجرای-مستقیم-بدون-بیلد-بدون-meson--ninja)
+- [ساخت و نصب با Meson](#ساخت-و-نصب-با-meson-برای-بیلد)
+- [ساختار پروژه](#ساختار-پروژه)
+- [مسیر ذخیرهٔ داده‌های محلی](#مسیر-ذخیره-دادههای-محلی)
+- [اجرای تست‌ها](#اجرای-تستها)
+- [پیام نویسنده](#پیام-نویسنده)
+- [نکات حقوقی](#نکات-حقوقی)
 
 ## قابلیت‌ها
 
@@ -38,70 +65,103 @@
 - **مدیریت حساب و پروفایل**: مشاهده و ویرایش اطلاعات حساب، حریم خصوصی، نشست‌های فعال و لیست مسدودها؛
   پروفایل کاربر/گروه/کانال و رسانه‌های مشترک؛ اعلان‌های دسکتاپ بومی (`Gio.Notification`)
 
+
+## تصاویر (Screenshots)
+
+<p align="center">
+  <img src="screenshots/login.png" width="45%" alt="Login" />
+  <img src="screenshots/chats.png" width="45%" alt="Chats" />
+</p>
+<p align="center">
+  <img src="screenshots/timeline.png" width="60%" alt="Timeline" />
+</p>
+
+> این تصاویر به‌زودی اضافه می‌شوند. اسکرین‌شات‌های خود را در پوشه‌ٔ
+> [`screenshots/`](screenshots/) قرار دهید و همین‌جا به آن‌ها ارجاع دهید.
+
+## نصب
+
+دو راه برای استفاده دارید: **اجرای مستقیم بدون بیلد** (برای کاربران عادی که نمی‌خواهند
+Meson/Ninja نصب کنند) و **ساخت و نصب با Meson** (برای توسعه‌دهندگان یا کسانی که نصب سیستمی
+با آیکون و فایل دسکتاپ می‌خواهند).
+
 ## پیش‌نیازها
 
-این برنامه به پایتون **3.11+**، **Meson / Ninja**، بسته‌های **GTK4** / **Libadwaita** / **PyGObject**،
-**GStreamer** (برای پخش داخلی صدا/ویدیو و استخراج متادیتای رسانه) و کتابخانه‌های پایتونی `cryptography`،
-`requests` و `websockets` نیاز دارد. نصب `ffmpeg` نیز به‌صورت اختیاری به‌عنوان پشتیبان برای استخراج
-پیش‌نمایش و متادیتا پشتیبانی می‌شود:
+وابستگی‌های زیر برای **هر دو** روش لازم است (پایتون **3.11+**، بسته‌های **GTK4** / **Libadwaita** /
+**PyGObject**، **GStreamer** برای پخش و متادیتای رسانه، و کتابخانه‌های پایتونی `cryptography`،
+`requests` و `websockets`). ابزارهای بیلد (`meson`/`ninja`) فقط برای روش دوم نیاز است.
 
 **Ubuntu / Debian:**
 ```bash
-sudo apt update
 sudo apt install -y \
-  meson ninja-build gettext pkg-config libglib2.0-dev-bin \
   python3-gi python3-gi-cairo \
   python3-cryptography python3-requests python3-websockets \
   gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-gdkpixbuf-2.0 \
   gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 \
-  gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
-  ffmpeg
+  gstreamer1.0-plugins-base gstreamer1.0-plugins-good
 ```
 
 **Fedora:**
 ```bash
 sudo dnf install -y \
-  meson ninja-build gettext pkgconf glib2-devel \
   python3-gobject python3-cryptography python3-requests python3-websockets \
   gtk4 libadwaita gdk-pixbuf2 gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good
 ```
-*(و در صورت تمایل `ffmpeg` را نیز نصب کنید.)*
 
 **Arch Linux:**
 ```bash
 sudo pacman -S \
-  meson ninja gettext pkgconf glib2 \
   python-gobject python-cryptography python-requests python-websockets \
   gtk4 libadwaita gdk-pixbuf2 gstreamer gst-plugins-base gst-plugins-good
 ```
-*(و در صورت تمایل `ffmpeg` را نیز نصب کنید.)*
 
-## نصب و اجرا (Meson)
+*(اختیاری)* نصب `ffmpeg` به‌عنوان پشتیبان برای استخراج بهتر پیش‌نمایش و متادیتای رسانه.
 
-ساخت و نصب با **Meson** و **Ninja** (هم‌راستا با ساختار استاندارد اپلیکیشن‌های GTK4/GNOME):
+## اجرای مستقیم بدون بیلد (بدون Meson / Ninja)
 
+اگر فقط می‌خواهید برنامه را اجرا کنید و نمی‌خواهید **Meson** یا **Ninja** نصب کنید، کار ساده است:
+بدون هیچ کامپایل و نصبی، برنامه را مستقیم از سورس اجرا می‌کنید.
+
+**۱) وابستگی‌ها را طبق بالا نصب کنید** (بخش «پیش‌نیازها» — تنها بخش اجرایی کافی است، بدون ابزار بیلد).
+
+**۲) سورس را بگیرید و اجرا کنید:**
 ```bash
+git clone https://github.com/notrupin/Peyk.git
+cd Peyk
+python3 -m src
+```
+
+برای بررسی سریع بارگذاری ماژول‌های GTK:
+```bash
+python3 -m src --check-imports
+```
+
+> اگر کتابخانه‌های پایتونی را با `pip` نصب می‌کنید: `pip install cryptography requests websockets`
+> (نصب `pygobject` از مخزن سیستمعامل معمولاً مطمئن‌تر است).
+
+## ساخت و نصب با Meson (برای بیلد)
+
+اگر نصب سیستمی می‌خواهید (دستور `peyk` در PATH به‌همراه فایل دسکتاپ، آیکون و سرویس D-Bus)،
+با مسیر استاندارد Meson/Ninja — هم‌راستا با اپلیکیشن‌های GTK4/GNOME:
+
+**۱) ابزارهای بیلد را هم نصب کنید** (در کنار پیش‌نیازهای بالا):
+
+- **Ubuntu / Debian:** `meson ninja-build gettext pkg-config libglib2.0-dev-bin`
+- **Fedora:** `meson ninja-build gettext pkgconf glib2-devel`
+- **Arch Linux:** `meson ninja gettext pkgconf glib2`
+
+**۲) پیکربندی، کامپایل و نصب:**
+```bash
+git clone https://github.com/notrupin/Peyk.git
+cd Peyk
 meson setup builddir
 meson compile -C builddir
 sudo meson install -C builddir
 ```
 
-سپس برنامه را اجرا کنید:
-
+**۳) برنامه را اجرا کنید:**
 ```bash
 peyk
-```
-
-یا برای اجرای مستقیم از ریشهٔ مخزن بدون نصب:
-
-```bash
-python3 -m src
-```
-
-برای بررسی سریع بارگذاری ماژول‌های GTK و برنامه:
-
-```bash
-python3 -m src --check-imports
 ```
 
 ### حذف برنامه (Uninstall)
@@ -167,8 +227,23 @@ gtk4-broadwayd :5 &
 GDK_BACKEND=broadway BROADWAY_DISPLAY=:5 G_ENABLE_DIAGNOSTIC=1 pytest
 ```
 
-## مجوز و نکات حقوقی
+## پیام نویسنده
 
+سلام!
+
+خب من این برنامه رو وایب کد کردم چون واقعا توی اون سایت و برنامه به درد نخور راحت نبودم، و خب با اینکه یه سری از قابلیت هارو نداره چون اشتراک antigravity ایم تموم شد ولی تا حد خوبی کار هامو انجام میده و خب منم دانش زیادی از برنامه نویسی ندارم چون هنوز در حال یادگیریم و خودم نمیتونم خیلی گسترشش بدم :(
+
+و خب احتمال خیلی زیاد اینو دراپ میکنم چون بعد یک ساله دیگه احتمالا دیگه به دردم نخوره :)
+
+اگه ایده ای دارید، بهم بگید و خب اگه میدونید که دارید چیکار میکنید، میتونید یا pr بزنید اگه فهمیدم که چی میگید یا حداقل ایجنت فهمید احتمالا قبول میکنم :]
+
+## نکات حقوقی
+
+- این پروژه تحت **مجوز GPL-3.0** منتشر می‌شود. متن کامل در فایل
+  [LICENSE](/LICENSE) آمده است. ([متن انگلیسی رسمی](https://www.gnu.org/licenses/gpl-3.0.html))
+- **کپی‌رایت:** © 2026 [notrupin](https://github.com/notrupin). این برنامه نرم‌افزار آزاد است؛
+  می‌توانید آن را بازنشر و تغییر دهید، به شرط آنکه نسخهٔ تغییر‌یافته هم تحت همین مجوز
+  GPL-3.0 منتشر شود (ذکر منبع و حفظ اجازه‌نامه).
 - این پروژه یک کلاینت **غیررسمی و مستقل** است و هیچ ارتباطی با سرویس پیام‌رسانی مذکور یا سازنده آن ندارد.
 - نام و لوگوی «Peyk» مستقل طراحی شده‌اند و از نشان‌های تجاری سرویس مقصد استفاده نمی‌کنند.
 - استفاده از نام و نشانی سرویس مقصد در این مخزن صرفاً برای تشخیص قابلیت‌هم‌کنندگی (interoperability) است
